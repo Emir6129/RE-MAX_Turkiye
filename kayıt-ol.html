@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kayıt Ol — RE/MAX Türkiye</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --remax-red:#e31b23;
+      --remax-blue:#0033a0;
+      --muted:#6b7280;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial;
+      background: linear-gradient(180deg,#f5f8ff 0%, #ffffff 100%);
+      display:flex;align-items:center;justify-content:center;
+      padding:24px;color:#111827;
+    }
+    .card{
+      width:100%;max-width:460px;background:#fff;border-radius:16px;padding:32px;
+      box-shadow:0 12px 40px rgba(3,34,119,0.08);
+    }
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+    .logo{
+      width:62px;height:62px;border-radius:14px;
+      background:linear-gradient(135deg,var(--remax-red),var(--remax-blue));
+      color:#fff;font-weight:700;font-size:20px;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 8px 24px rgba(3,34,119,0.12);
+    }
+    h1{margin:0;font-size:22px}
+    p{color:var(--muted);font-size:13px;margin:6px 0 18px}
+    label{font-size:13px;font-weight:600;color:#374151;margin-bottom:4px;display:block}
+    input{
+      width:100%;padding:12px;border-radius:10px;border:1px solid #e5e7eb;font-size:15px;
+    }
+    input:focus{outline:none;border-color:var(--remax-blue);box-shadow:0 0 0 3px rgba(0,51,160,0.1)}
+    .btn{
+      margin-top:12px;width:100%;border:0;border-radius:10px;padding:12px;
+      background:linear-gradient(90deg,var(--remax-blue),var(--remax-red));
+      color:#fff;font-weight:700;cursor:pointer;font-size:15px;
+      box-shadow:0 10px 24px rgba(3,34,119,0.12);
+    }
+    .muted{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}
+
+    .answer-box.revealed {
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="logo">RE</div>
+      <div>
+        <h1>RE/MAX Türkiye</h1>
+        <p>Lütfen kayıt olun</p>
+      </div>
+    </div>
+
+    <form id="signupForm" onsubmit="return false;">
+      <label for="fullname">Ad Soyad</label>
+      <input id="fullname" type="text" placeholder="Örn: Ahmet Yılmaz" required>
+
+      <label for="office" style="margin-top:10px;">Ofis Adı</label>
+      <input id="office" type="text" placeholder="Örn: RE/MAX Gelişim" required>
+
+      <button id="registerBtn" class="btn">Kayıt Ol</button>
+    </form>
+
+    <div class="muted">
+      Zaten kayıtlı mısınız?
+      <a href="index.html" style="color:var(--remax-blue);font-weight:600;text-decoration:none;">Ana Sayfaya Dön</a>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('registerBtn').addEventListener('click', ()=>{
+      const name=document.getElementById('fullname').value.trim();
+      const office=document.getElementById('office').value.trim();
+      if(!name||!office){alert('Lütfen tüm alanları doldurun.');return;}
+      localStorage.setItem('remax_kayit_fullname',name);
+      localStorage.setItem('remax_kayit_office',office);
+      window.location.href='index.html';
+    });
+  </script>
+</body>
+</html>
